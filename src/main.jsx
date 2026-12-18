@@ -9,10 +9,6 @@ const categories = [
   { id: 'soft', name: '家居软装', zh: 'Soft Furnishings', image: '/images/hero.png', desc: 'Layered fabrics and comfort for every room.' },
   { id: 'furniture', name: '百货家具', zh: 'Furniture & Home Goods', image: '/images/dining.png', desc: 'Everyday furniture for rooms that work beautifully.' },
 ];
-const accessoryProducts = [
-  ['Linen Throw No. 01', 0], ['Cloud Cotton Cushion', 1], ['Woven Storage Basket', 2], ['Onda Wool Runner', 3], ['Walnut Serving Tray', 4],
-  ['Linen Table Runner', 5], ['Rattan Magazine Holder', 6], ['Tactile Wall Hanging', 7], ['Oak Coat Hook Set', 8], ['Felt Floor Cushion', 9],
-];
 const softProducts = [
   'Chunky Knit Throw', 'Velvet Cloud Cushion', 'Flatweave Wool Rug', 'Linen Curtain Panel', 'Woven Laundry Basket',
   'Cotton Bath Mat', 'Fabric Storage Cube', 'Quilted Bed Runner', 'Wool Bolster Cushion', 'Felt Desk Mat',
@@ -25,7 +21,6 @@ const furnitureProducts = [
 ];
 const prices = [680, 420, 960, 360, 540, 790, 460, 620, 380, 880];
 const products = [
-  ...accessoryProducts.map(([name, index], i) => ({ id: `accessories-${i}`, name, category: 'accessories', categoryName: '饰品', price: prices[i], image: `/images/products/accessories-${index}.png`, sprite: '/images/accessories-sprite.png', index, tag: i < 2 ? 'New' : '' })),
   ...jewelryProducts.map((name, i) => ({ id: `jewelry-${i}`, name, category: 'accessories', categoryName: '饰品', price: [320, 460, 580, 360, 340, 680, 520, 620, 420, 760, 380, 540, 360, 480, 590, 430, 320, 390, 450, 280, 410][i], image: `/images/products/jewelry-${i}.png`, sprite: `/images/jewelry-set-${i < 7 ? 'a' : i < 14 ? 'b' : 'c'}.png`, index: i % 7, tag: i < 2 ? 'New' : '' })),
   ...softProducts.map((name, i) => ({ id: `soft-${i}`, name, category: 'soft', categoryName: '家居软装', price: prices[(i + 3) % prices.length], image: `/images/products/soft-${i}.png`, sprite: '/images/soft-sprite.png', index: i, tag: i < 2 ? 'New' : '' })),
   ...furnitureProducts.map(([name, source, index], i) => ({ id: `furniture-${i}`, name, category: 'furniture', categoryName: '百货家具', price: prices[i % prices.length], image: `/images/products/${source}-${index}.png`, sprite: `/images/${source}-sprite.png`, index, tag: i < 2 ? 'New' : '' })),
