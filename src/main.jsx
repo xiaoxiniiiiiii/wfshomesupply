@@ -22,11 +22,13 @@ const furnitureProducts = [
   ['Mesa Solid Oak Table','dining',0], ['Sora Dining Chair','dining',1], ['Rowan Sideboard','dining',2], ['Field Extension Table','dining',3], ['Mori Counter Stool','dining',4], ['Arden Dining Bench','dining',5], ['Vale Bar Cart','dining',6], ['Cedar Dining Chair','dining',7], ['Line Buffet Cabinet','dining',8], ['Harbor Console','dining',9],
   ['Halo Pendant Light','lighting',0], ['Ridge Floor Lamp','lighting',1], ['Aster Table Lamp','lighting',2], ['Luma Wall Sconce','lighting',3], ['Sculpt Cluster Chandelier','lighting',4], ['Arc Task Light','lighting',5], ['Dawn Portable Lamp','lighting',6], ['Pillar Floor Light','lighting',7], ['Mica Pendant','lighting',8], ['Cove Picture Light','lighting',9],
 ];
-const prices = [680, 420, 960, 360, 540, 790, 460, 620, 380, 880];
+const jewelryPrices = [12.99, 16.99, 22.99, 18.99, 14.99, 28.99, 24.99, 32.99, 19.99, 24.99, 12.99, 18.99, 14.99, 22.99, 26.99, 14.99, 12.99, 9.99, 16.99, 8.99, 14.99];
+const softPrices = [380, 320, 890, 620, 420, 300, 350, 560, 340, 300];
+const furniturePrices = [680, 420, 960, 360, 540, 790, 460, 620, 380, 880, 920, 340, 760, 980, 360, 520, 680, 380, 820, 540, 460, 580, 340, 520, 890, 360, 320, 620, 480, 360];
 const products = [
-  ...jewelryProducts.map((name, i) => ({ id: `jewelry-${i}`, name, category: 'accessories', categoryName: 'Accessories', price: [320, 460, 580, 360, 340, 680, 520, 620, 420, 760, 380, 540, 360, 480, 590, 430, 320, 390, 450, 280, 410][i], image: `/images/products/jewelry-${i}.png`, sprite: `/images/jewelry-set-${i < 7 ? 'a' : i < 14 ? 'b' : 'c'}.png`, index: i % 7, tag: i < 2 ? 'New' : '' })),
-  ...softProducts.map((name, i) => ({ id: `soft-${i}`, name, category: 'soft', categoryName: 'Soft Furnishings', price: prices[(i + 3) % prices.length], image: `/images/products/soft-${i}.png`, sprite: '/images/soft-sprite.png', index: i, tag: i < 2 ? 'New' : '' })),
-  ...furnitureProducts.map(([name, source, index], i) => ({ id: `furniture-${i}`, name, category: 'furniture', categoryName: 'Furniture & Home Goods', price: prices[i % prices.length], image: `/images/products/${source}-${index}.png`, sprite: `/images/${source}-sprite.png`, index, tag: i < 2 ? 'New' : '' })),
+  ...jewelryProducts.map((name, i) => ({ id: `jewelry-${i}`, name, category: 'accessories', categoryName: 'Accessories', price: jewelryPrices[i], image: `/images/products/jewelry-${i}.png`, sprite: `/images/jewelry-set-${i < 7 ? 'a' : i < 14 ? 'b' : 'c'}.png`, index: i % 7, tag: i < 2 ? 'New' : '' })),
+  ...softProducts.map((name, i) => ({ id: `soft-${i}`, name, category: 'soft', categoryName: 'Soft Furnishings', price: softPrices[i], image: `/images/products/soft-${i}.png`, sprite: '/images/soft-sprite.png', index: i, tag: i < 2 ? 'New' : '' })),
+  ...furnitureProducts.map(([name, source, index], i) => ({ id: `furniture-${i}`, name, category: 'furniture', categoryName: 'Furniture & Home Goods', price: furniturePrices[i], image: `/images/products/${source}-${index}.png`, sprite: `/images/${source}-sprite.png`, index, tag: i < 2 ? 'New' : '' })),
 ];
 
 function App() {
