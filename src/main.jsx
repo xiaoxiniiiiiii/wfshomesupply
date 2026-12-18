@@ -5,19 +5,31 @@ import './styles.css';
 
 const company = '萬豐順貿易有限公司';
 const categories = [
-  { id: 'living', name: 'Living Room', zh: '客厅家具', image: '/images/hero.png', desc: 'Comfort, sculpted for everyday living.' },
-  { id: 'dining', name: 'Dining', zh: '餐厅家具', image: '/images/dining.png', desc: 'Gather around pieces made to last.' },
-  { id: 'lighting', name: 'Lighting', zh: '灯具照明', image: '/images/lighting.png', desc: 'A warmer way to see your home.' },
-  { id: 'decor', name: 'Accent Furniture', zh: '特色家具', image: '/images/decor.png', desc: 'Useful forms with quiet character.' },
+  { id: 'accessories', name: '饰品', zh: 'Jewelry & Home Accessories', image: '/images/decor.png', desc: 'Jewelry, textiles, and useful finishing touches.' },
+  { id: 'soft', name: '家居软装', zh: 'Soft Furnishings', image: '/images/hero.png', desc: 'Layered fabrics and comfort for every room.' },
+  { id: 'furniture', name: '百货家具', zh: 'Furniture & Home Goods', image: '/images/dining.png', desc: 'Everyday furniture for rooms that work beautifully.' },
 ];
-const productNames = {
-  living: ['Arc Boucle Lounge Chair','Nori Walnut Side Table','Tide Modular Sofa','Cove Lounge Ottoman','Loom Accent Chair','Frame Media Console','Drift Coffee Table','Haven Reading Chair','Ledge Oak Bench','Form Sideboard'],
-  dining: ['Mesa Solid Oak Table','Sora Dining Chair','Rowan Sideboard','Field Extension Table','Mori Counter Stool','Arden Dining Bench','Vale Bar Cart','Cedar Dining Chair','Line Buffet Cabinet','Harbor Console'],
-  lighting: ['Halo Pendant Light','Ridge Floor Lamp','Aster Table Lamp','Luma Wall Sconce','Sculpt Cluster Chandelier','Arc Task Light','Dawn Portable Lamp','Pillar Floor Light','Mica Pendant','Cove Picture Light'],
-  decor: ['Alder Upholstered Bench','Milo Writing Desk','Narrowline Console','Rook Storage Cabinet','Dovetail Bookshelf','Nesting Side Tables','Cove Accent Armchair','Entryway Slat Bench','Round Pedestal Table','Low Lounge Stool'],
-};
+const accessoryProducts = [
+  ['Linen Throw No. 01', 0], ['Cloud Cotton Cushion', 1], ['Woven Storage Basket', 2], ['Onda Wool Runner', 3], ['Walnut Serving Tray', 4],
+  ['Linen Table Runner', 5], ['Rattan Magazine Holder', 6], ['Tactile Wall Hanging', 7], ['Oak Coat Hook Set', 8], ['Felt Floor Cushion', 9],
+];
+const softProducts = [
+  'Chunky Knit Throw', 'Velvet Cloud Cushion', 'Flatweave Wool Rug', 'Linen Curtain Panel', 'Woven Laundry Basket',
+  'Cotton Bath Mat', 'Fabric Storage Cube', 'Quilted Bed Runner', 'Wool Bolster Cushion', 'Felt Desk Mat',
+];
+const jewelryProducts = ['耳钉','耳环','耳坠','耳夹','耳骨钉','项链','锁骨链','吊坠','手链','手镯','串珠手绳','戒指','素圈','叠戴戒','胸针','珐琅别针','发夹','抓夹','发箍','发圈','发簪'];
+const furnitureProducts = [
+  ['Arc Boucle Lounge Chair','living',0], ['Nori Walnut Side Table','living',1], ['Tide Modular Sofa','living',2], ['Cove Lounge Ottoman','living',3], ['Loom Accent Chair','living',4], ['Frame Media Console','living',5], ['Drift Coffee Table','living',6], ['Haven Reading Chair','living',7], ['Ledge Oak Bench','living',8], ['Form Sideboard','living',9],
+  ['Mesa Solid Oak Table','dining',0], ['Sora Dining Chair','dining',1], ['Rowan Sideboard','dining',2], ['Field Extension Table','dining',3], ['Mori Counter Stool','dining',4], ['Arden Dining Bench','dining',5], ['Vale Bar Cart','dining',6], ['Cedar Dining Chair','dining',7], ['Line Buffet Cabinet','dining',8], ['Harbor Console','dining',9],
+  ['Halo Pendant Light','lighting',0], ['Ridge Floor Lamp','lighting',1], ['Aster Table Lamp','lighting',2], ['Luma Wall Sconce','lighting',3], ['Sculpt Cluster Chandelier','lighting',4], ['Arc Task Light','lighting',5], ['Dawn Portable Lamp','lighting',6], ['Pillar Floor Light','lighting',7], ['Mica Pendant','lighting',8], ['Cove Picture Light','lighting',9],
+];
 const prices = [680, 420, 960, 360, 540, 790, 460, 620, 380, 880];
-const products = categories.flatMap(cat => productNames[cat.id].map((name, i) => ({ id: `${cat.id}-${i}`, name, category: cat.id, categoryName: cat.name, price: prices[i], image: `/images/products/${cat.id}-${i}.png`, sprite: `/images/${cat.id}-sprite.png`, index: i, tag: i < 2 ? 'New' : '' })));
+const products = [
+  ...accessoryProducts.map(([name, index], i) => ({ id: `accessories-${i}`, name, category: 'accessories', categoryName: '饰品', price: prices[i], image: `/images/products/accessories-${index}.png`, sprite: '/images/accessories-sprite.png', index, tag: i < 2 ? 'New' : '' })),
+  ...jewelryProducts.map((name, i) => ({ id: `jewelry-${i}`, name, category: 'accessories', categoryName: '饰品', price: [320, 460, 580, 360, 340, 680, 520, 620, 420, 760, 380, 540, 360, 480, 590, 430, 320, 390, 450, 280, 410][i], image: `/images/products/jewelry-${i}.png`, sprite: `/images/jewelry-set-${i < 7 ? 'a' : i < 14 ? 'b' : 'c'}.png`, index: i % 7, tag: i < 2 ? 'New' : '' })),
+  ...softProducts.map((name, i) => ({ id: `soft-${i}`, name, category: 'soft', categoryName: '家居软装', price: prices[(i + 3) % prices.length], image: `/images/products/soft-${i}.png`, sprite: '/images/soft-sprite.png', index: i, tag: i < 2 ? 'New' : '' })),
+  ...furnitureProducts.map(([name, source, index], i) => ({ id: `furniture-${i}`, name, category: 'furniture', categoryName: '百货家具', price: prices[i % prices.length], image: `/images/products/${source}-${index}.png`, sprite: `/images/${source}-sprite.png`, index, tag: i < 2 ? 'New' : '' })),
+];
 
 function App() {
   const [cart, setCart] = useState([]); const [drawer, setDrawer] = useState(false); const [menu, setMenu] = useState(false);

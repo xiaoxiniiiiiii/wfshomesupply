@@ -1,11 +1,18 @@
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 
-const categories = ['living', 'dining', 'lighting', 'decor'];
+const sources = [
+  ['living', 'living'],
+  ['dining', 'dining'],
+  ['lighting', 'lighting'],
+  ['decor', 'decor'],
+  ['accessories', 'accessories'],
+  ['soft', 'soft'],
+];
 await mkdir('public/images/products', { recursive: true });
 
-for (const category of categories) {
-  const source = `public/images/${category}-sprite.png`;
+for (const [category, sourceName] of sources) {
+  const source = `public/images/${sourceName}-sprite.png`;
   const image = sharp(source);
   const { width, height } = await image.metadata();
   const cellWidth = Math.floor(width / 2);
