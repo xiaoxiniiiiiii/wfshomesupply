@@ -5,7 +5,7 @@ import './styles.css';
 
 const company = '萬豐順貿易有限公司';
 const categories = [
-  { id: 'accessories', name: '饰品', zh: 'Jewelry & Home Accessories', image: '/images/products/jewelry-0.png', desc: 'Jewelry, textiles, and useful finishing touches.' },
+  { id: 'accessories', name: '饰品', zh: 'Jewelry & Home Accessories', image: '/images/products/jewelry-5.png', desc: 'Jewelry, textiles, and useful finishing touches.' },
   { id: 'soft', name: '家居软装', zh: 'Soft Furnishings', image: '/images/hero.png', desc: 'Layered fabrics and comfort for every room.' },
   { id: 'furniture', name: '百货家具', zh: 'Furniture & Home Goods', image: '/images/dining.png', desc: 'Everyday furniture for rooms that work beautifully.' },
 ];
